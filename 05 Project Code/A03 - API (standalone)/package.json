@@ -1,0 +1,20 @@
+{
+  "name": "otms",
+  "version": "1.0.0",
+  "description": "OTMS - Online Tuition Management System (CSE471 Group 05)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "mysql2": "^3.11.5",
+    "sequelize": "^6.37.5"
+  },
+  "license": "MIT"
+}

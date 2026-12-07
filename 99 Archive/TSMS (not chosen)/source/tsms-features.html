@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TSMS - Project Features</title>
+<style>
+  @page { size: A4; margin: 22mm 22mm 20mm 22mm;
+    @bottom-center { content: counter(page); font-family: "Times New Roman", serif; font-size: 10pt; color: #555; } }
+  @page :first { @bottom-center { content: none; } }
+
+  body { font-family: "Times New Roman", Times, serif; font-size: 12pt; line-height: 1.5; color: #000; margin: 0; }
+  h1, h2, h3 { font-weight: bold; margin: 0; }
+
+  /* Cover */
+  .cover { text-align: center; page-break-after: always; padding-top: 6mm; }
+  .cover img { width: 46mm; margin-bottom: 10mm; }
+  .cover p { margin: 0 0 4.2mm; text-align: center; }
+  .cover .b { font-weight: bold; }
+  .cover .member { margin-bottom: 3.4mm; line-height: 1.35; }
+
+  /* Body */
+  h2 { font-size: 15pt; margin: 9mm 0 3mm; border-bottom: 1px solid #000; padding-bottom: 1.5mm; }
+  h2:first-child { margin-top: 0; }
+  h2, h3.member-head { break-after: avoid; page-break-after: avoid; }
+  h2.new-page { page-break-before: always; margin-top: 0; }
+  h3.member-head { font-size: 13.5pt; margin: 0 0 0.5mm; page-break-before: always; }
+  h2 + h3.member-head { page-break-before: auto; }
+  td.nw { white-space: nowrap; }
+  .member-sub { font-style: italic; margin: 0 0 2.5mm; color: #333; }
+  p { margin: 0 0 3mm; text-align: justify; }
+
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 11.5pt; page-break-inside: avoid; }
+  th, td { border: 1px solid #000; padding: 1.6mm 2.4mm; text-align: left; vertical-align: top; }
+  th { font-weight: bold; background: #f0f0f0; }
+  td.n { text-align: center; width: 9mm; }
+
+  .feature { page-break-inside: avoid; margin: 0 0 3.6mm; }
+  .feature h4 { font-size: 12pt; font-weight: bold; margin: 0 0 1mm; }
+  .feature h4 .when { font-weight: normal; font-style: italic; }
+  body { counter-reset: feat; }
+  .feature { counter-increment: feat; counter-reset: sub; }
+  .feature ul { margin: 0; padding-left: 5mm; list-style: none; }
+  .feature li { margin: 0 0 0.6mm; position: relative; padding-left: 10mm; }
+  .feature li:not(.api) { counter-increment: sub; }
+  .feature li:not(.api)::before { content: counter(feat) "." counter(sub); position: absolute; left: 0; }
+  .api { font-style: italic; }
+
+  .roles li { margin-bottom: 1mm; }
+  .keep { page-break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<!-- ============================ COVER ============================ -->
+<section class="cover">
+  <img src="brac-logo.png" alt="BRAC University">
+  <p class="b">Department of Computer Science and Engineering</p>
+  <p class="b">Fall 2026</p>
+  <p class="b">Project Features of Group [__] (Assignment 01)</p>
+  <p class="b">Section [__]</p>
+  <p>Course Title: System Analysis and Design (CSE471)</p>
+  <p>Course Instructor: [Instructor Name]</p>
+  <p class="b" style="margin-top:7mm">Submitted by</p>
+  <p class="member">Name: MD. Amirul Islam Sadat<br>ID: 23201606</p>
+  <p class="member">Name: [Member 2 Name]<br>ID: [ID]</p>
+  <p class="member">Name: [Member 3 Name]<br>ID: [ID]</p>
+  <p class="member">Name: [Member 4 Name]<br>ID: [ID]</p>
+  <p class="b" style="margin-top:6mm; margin-bottom:0">Submitted to</p>
+  <p>[Instructor Name]</p>
+</section>
+
+<!-- ============================ TEAM ============================ -->
+<table>
+  <tr><th colspan="3">Project Name: <i>Thesis Supervision and Management System (TSMS)</i></th></tr>
+  <tr><th>Name</th><th>ID</th><th>GitHub User Name</th></tr>
+  <tr><td>MD. Amirul Islam Sadat</td><td>23201606</td><td>amirulislamsadat-collab</td></tr>
+  <tr><td>[Member 2 Name]</td><td>[ID]</td><td>[GitHub]</td></tr>
+  <tr><td>[Member 3 Name]</td><td>[ID]</td><td>[GitHub]</td></tr>
+  <tr><td>[Member 4 Name]</td><td>[ID]</td><td>[GitHub]</td></tr>
+</table>
+
+<h2>Project Overview</h2>
+<p>The undergraduate thesis process is usually spread across emails, messaging apps, and spreadsheets. Students struggle to find supervisors who are still accepting students or whose research matches their interests, and faculty members handle requests, topics, and progress by hand. TSMS brings this process into one platform, from forming a group and finding a supervisor to archiving the completed thesis. Students can explore supervisors and their publications, get supervisor recommendations, search research papers, and write and submit topic proposals. Faculty members can post topic ideas, manage supervision slots, review topics, give feedback on documents, and track each group's progress.</p>
+
+<p><b>User roles:</b></p>
+<ul class="roles">
+  <li><b>Student</b> — forms and manages a thesis group, finds a supervisor, proposes topics, searches papers, uploads documents, and tracks progress.</li>
+  <li><b>Faculty</b> — posts topic ideas, manages supervision slots, reviews requests and topics, gives feedback, and schedules meetings.</li>
+</ul>
+
+<!-- ============================ FEATURES ============================ -->
+<h2 class="new-page">Project Features</h2>
+
+<h3 class="member-head">Member 1: Supervisor Discovery</h3>
+<p class="member-sub">[Member 1 Name]</p>
+
+<div class="feature">
+  <h4>1. Thesis Topic Idea Board <span class="when">(Module 1)</span></h4>
+  <ul>
+    <li>The system will allow faculty members to post, edit, and close suggested thesis topics with a description, research area, required skills, and the number of groups that can take each topic.</li>
+    <li>The system will allow students to browse and filter suggested topics by research area and supervisor, and will mark a topic as taken once its group limit is reached.</li>
+  </ul>
+</div>
+
+<div class="feature">
+  <h4>2. Faculty Publication Browser <span class="when">(Module 2)</span></h4>
+  <ul>
+    <li>The system will allow faculty members to search their name in the OpenAlex scholarly database, select the correct author record, and import their publications with title, year, venue, citation count, and link.</li>
+    <li>The system will allow faculty members to choose which publications appear on their profile, and allow students to browse them sorted by year or citation count.</li>
+    <li class="api">External API: OpenAlex API.</li>
+  </ul>
+</div>
+
+<div class="feature">
+  <h4>3. Supervisor Search &amp; Filter <span class="when">(Module 3)</span></h4>
+  <ul>
+    <li>The system will allow students to search supervisors by research keyword and filter them by department, research area, academic position, and slot availability.</li>
+    <li>The system will sort the search results by the number of matching research keywords.</li>
+  </ul>
+</div>
+
+<div class="feature">
+  <h4>4. Supervisor Recommendation <span class="when">(Module 3)</span></h4>
+  <ul>
+    <li>The system will allow students to enter one or more research interests and will recommend supervisors ranked by how many of these interests match their research interests and suggested topics, excluding supervisors with no free slots.</li>
+    <li>The system will display the matching interests that led to each recommendation.</li>
+  </ul>
+</div>
+
+<h3 class="member-head">Member 2: Supervision &amp; Topics</h3>
+<p class="member-sub">[Member 2 Name]</p>
+
+<div class="feature">
+  <h4>5. Supervision Slot Management <span class="when">(Module 1)</span></h4>
+  <ul>
+    <li>The system will allow faculty members to set the number of thesis groups they are willing to supervise in a semester and to open or close supervision requests.</li>
+    <li>The system will display each supervisor's available and occupied slots.</li>
+  </ul>
+</div>
+
+<div class="feature">
+  <h4>6. Topic Proposal with Writing Check <span class="when">(Module 2)</span></h4>
+  <ul>
+    <li>The system will allow a thesis group to write a topic proposal with a title, problem statement, and objectives, and save it as a draft or submit it.</li>
+    <li>The system will check the proposal text for spelling and grammar mistakes, show each mistake with its suggested correction, and allow the student to apply a suggestion with one click.</li>
+    <li class="api">External API: LanguageTool API.</li>
+  </ul>
+</div>
+
+<div class="feature">
+  <h4>7. Supervisor Request &amp; Booking <span class="when">(Module 3)</span></h4>
+  <ul>
+    <li>The system will allow a thesis group to send a supervision request with a message and its topic proposal, and prevent duplicate requests and requests to supervisors with no free slots.</li>
+    <li>The system will allow faculty members to accept or reject requests with a reply. An accepted request will reserve a slot and update the supervisor's availability automatically.</li>
+  </ul>
+</div>
+
+<div class="feature">
+  <h4>8. Topic Review &amp; Approval <span class="when">(Module 3)</span></h4>
+  <ul>
+    <li>The system will allow a supervisor to approve, reject, or request changes to a submitted topic proposal with a comment, and allow the group to submit a revised version.</li>
+    <li>The system will keep the current approved topic separately from the history of previous versions.</li>
+  </ul>
+</div>
+
+<h3 class="member-head">Member 3: Groups &amp; Research</h3>
+<p class="member-sub">[Member 3 Name]</p>
+
+<div class="feature">
+  <h4>9. Thesis Group Management <span class="when">(Module 1)</span></h4>
+  <ul>
+    <li>The system will allow a student to create a thesis group and become its leader, and allow the leader to add or remove members up to the maximum group size. A student will belong to only one group.</li>
+    <li>The system will display each group's members, leader, research area, supervisor, and current topic, and allow the leader to hand over leadership to another member.</li>
+  </ul>
+</div>
+
+<div class="feature">
+  <h4>10. Research Paper Search &amp; Reading List <span class="when">(Module 2)</span></h4>
+  <ul>
+    <li>The system will allow students to search research papers by keyword, filter them by publication year and field of study, and view each paper's title, authors, year, abstract, and citation count.</li>
+    <li>The system will offer a one-click search for the group's own research area, and allow students to save papers to the group's reading list with a note.</li>
+    <li class="api">External API: Semantic Scholar Academic Graph API.</li>
+  </ul>
+</div>
+
+<div class="feature">
+  <h4>11. Group Formation Posts <span class="when">(Module 3)</span></h4>
+  <ul>
+    <li>The system will allow students to post that they are looking for group members, stating the research area, the number of members needed, and requirements.</li>
+    <li>The system will allow other students to browse and filter posts and request to join. An accepted request will add the student to the group, and the post will close once the group is full.</li>
+  </ul>
+</div>
+
+<div class="feature">
+  <h4>12. Thesis Archive &amp; History <span class="when">(Module 3)</span></h4>
+  <ul>
+    <li>The system will allow a supervisor to mark a group's thesis as completed and move it to the archive with its title, topic, supervisor, members, and completion year.</li>
+    <li>The system will allow users to search archived theses by keyword, research area, supervisor, and year.</li>
+  </ul>
+</div>
+
+<h3 class="member-head">Member 4: Thesis Progress</h3>
+<p class="member-sub">[Member 4 Name]</p>
+
+<div class="feature">
+  <h4>13. Thesis Meeting Scheduling <span class="when">(Module 1)</span></h4>
+  <ul>
+    <li>The system will allow students and supervisors to schedule consultation meetings with a date, time, duration, and agenda, and show upcoming meetings in a list and a calendar view.</li>
+    <li>The system will warn when a new meeting overlaps another meeting of the same supervisor, and allow meeting notes and attendance to be recorded afterwards.</li>
+  </ul>
+</div>
+
+<div class="feature">
+  <h4>14. Document Submission &amp; Versioning <span class="when">(Module 2)</span></h4>
+  <ul>
+    <li>The system will allow group members to upload thesis documents by type (proposal, progress report, final report, presentation), and keep each new upload of the same type as a new version with the latest version highlighted.</li>
+    <li>The system will allow only the group's members and its supervisor to access the group's documents.</li>
+    <li class="api">External API: Cloudinary Upload API.</li>
+  </ul>
+</div>
+
+<div class="feature">
+  <h4>15. Milestone &amp; Deadline Tracking <span class="when">(Module 3)</span></h4>
+  <ul>
+    <li>The system will create the standard milestones for each thesis (proposal, literature review, methodology, implementation, and final report), and allow the supervisor to set or change each milestone's deadline.</li>
+    <li>The system will track each milestone as pending, completed, or overdue, and display the overall thesis progress as a percentage.</li>
+  </ul>
+</div>
+
+<div class="feature">
+  <h4>16. Supervisor Feedback &amp; Comments <span class="when">(Module 3)</span></h4>
+  <ul>
+    <li>The system will allow supervisors to give feedback on a specific document version, and allow students to reply and mark the feedback as resolved.</li>
+    <li>The system will keep the full feedback history for each document.</li>
+  </ul>
+</div>
+
+<!-- ============================ APIS ============================ -->
+<h2 class="new-page">External APIs</h2>
+
+<table>
+  <tr><th class="n">#</th><th>API</th><th>Member</th><th>Used in</th><th>Purpose</th><th>Access</th></tr>
+  <tr><td class="n">1</td><td>OpenAlex API</td><td class="nw">Member 1</td><td class="nw">Feature 2</td><td>Finds a faculty member's author record and returns their list of publications.</td><td>Free API key</td></tr>
+  <tr><td class="n">2</td><td>LanguageTool API</td><td class="nw">Member 2</td><td class="nw">Feature 6</td><td>Checks proposal text and returns each spelling or grammar mistake with suggested corrections.</td><td>Free public endpoint, no key needed (20 requests per minute)</td></tr>
+  <tr><td class="n">3</td><td>Semantic Scholar Academic Graph API</td><td class="nw">Member 3</td><td class="nw">Feature 10</td><td>Searches research papers by keyword and returns paper details.</td><td>Free, no key needed (rate limited)</td></tr>
+  <tr><td class="n">4</td><td>Cloudinary Upload API</td><td class="nw">Member 4</td><td class="nw">Feature 14</td><td>Stores uploaded thesis documents and returns a link to each file.</td><td>Free plan (25 credits per month), API key and secret</td></tr>
+</table>
+
+<!-- ============================ SCHEDULE ============================ -->
+<div class="keep">
+<h2>Development Schedule</h2>
+<table>
+  <tr><th>Member</th><th>Module 1 (Lab 5)</th><th>Module 2 (Lab 6, API)</th><th>Module 3 (Lab 7)</th></tr>
+  <tr><td class="nw">Member 1</td><td>F1: Thesis Topic Idea Board</td><td>F2: Faculty Publication Browser</td><td>F3: Supervisor Search &amp; Filter<br>F4: Supervisor Recommendation</td></tr>
+  <tr><td class="nw">Member 2</td><td>F5: Supervision Slot Management</td><td>F6: Topic Proposal with Writing Check</td><td>F7: Supervisor Request &amp; Booking<br>F8: Topic Review &amp; Approval</td></tr>
+  <tr><td class="nw">Member 3</td><td>F9: Thesis Group Management</td><td>F10: Paper Search &amp; Reading List</td><td>F11: Group Formation Posts<br>F12: Thesis Archive &amp; History</td></tr>
+  <tr><td class="nw">Member 4</td><td>F13: Thesis Meeting Scheduling</td><td>F14: Document Submission &amp; Versioning</td><td>F15: Milestone &amp; Deadline Tracking<br>F16: Supervisor Feedback &amp; Comments</td></tr>
+</table>
+<p>Each member demonstrates their first feature in Module 1 (Lab 5), their second feature in Module 2 (Lab 6), and their third and fourth features together in Module 3 (Lab 7). Login, signup, role management, profile management, and admin activities are shared workflows built by the whole team and are not counted as features.</p>
+</div>
+
+<!-- ============================ TECH ============================ -->
+<div class="keep">
+<h2>Technology &amp; Architecture</h2>
+<p>The project follows the <b>MVC (Model–View–Controller)</b> pattern. Each feature has its own model (database queries), controller (request handling), routes, and views. All external API calls are kept in a separate <i>services</i> layer, so a controller never talks to an outside service directly.</p>
+<table>
+  <tr><th>Layer</th><th>Technology</th></tr>
+  <tr><td>Backend</td><td>Node.js with Express.js</td></tr>
+  <tr><td>Views</td><td>EJS templates with Bootstrap 5 (responsive, mobile-friendly)</td></tr>
+  <tr><td>Database</td><td>MySQL</td></tr>
+  <tr><td>Authentication</td><td>express-session with bcryptjs password hashing</td></tr>
+  <tr><td>File uploads</td><td>multer, forwarding files to Cloudinary</td></tr>
+  <tr><td>Version control</td><td>GitHub, with individual commits from each member</td></tr>
+  <tr><td>Project tracking</td><td>Jira (Kanban board)</td></tr>
+</table>
+</div>
+
+</body>
+</html>

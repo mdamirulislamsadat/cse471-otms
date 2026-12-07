@@ -1,0 +1,132 @@
+const sequelize = require('../config/database');
+const User = require('../modules/common/models/User');
+const TuitionPost = require('../modules/tuition/models/TuitionPost');
+const TuitionApplication = require('../modules/tuition/models/TuitionApplication');
+const ActiveTuition = require('../modules/tuition/models/ActiveTuition');
+const TrialSlot = require('../modules/discovery/models/TrialSlot');
+const TrialBooking = require('../modules/discovery/models/TrialBooking');
+const Conversation = require('../modules/trust/models/Conversation');
+const Message = require('../modules/trust/models/Message');
+const Block = require('../modules/trust/models/Block');
+const GroupBatch = require('../modules/classes/models/GroupBatch');
+const BatchMember = require('../modules/classes/models/BatchMember');
+const BatchWaitlist = require('../modules/classes/models/BatchWaitlist');
+
+// User <-> TuitionPost (Student creates posts)
+User.hasMany(TuitionPost, { foreignKey: 'studentId', as: 'tuitionPosts' });
+TuitionPost.belongsTo(User, { foreignKey: 'studentId', as: 'student' });
+
+// TuitionPost <-> TuitionApplication
+TuitionPost.hasMany(TuitionApplication, {
+  foreignKey: 'postId',
+  as: 'applications',
+  onDelete: 'CASCADE',
+});
+TuitionApplication.belongsTo(TuitionPost, {
+  foreignKey: 'postId',
+  as: 'post',
+});
+
+// User <-> TuitionApplication (Tutor applies to posts)
+User.hasMany(TuitionApplication, {
+  foreignKey: 'tutorId',
+  as: 'tutorApplications',
+});
+TuitionApplication.belongsTo(User, { foreignKey: 'tutorId', as: 'tutor' });
+
+// ActiveTuition associations
+TuitionPost.hasOne(ActiveTuition, {
+  foreignKey: 'postId',
+  as: 'activeTuition',
+});
+ActiveTuition.belongsTo(TuitionPost, {
+  foreignKey: 'postId',
+  as: 'post',
+});
+
+TuitionApplication.hasOne(ActiveTuition, {
+  foreignKey: 'applicationId',
+  as: 'activeTuition',
+});
+ActiveTuition.belongsTo(TuitionApplication, {
+  foreignKey: 'applicationId',
+  as: 'application',
+});
+
+User.hasMany(ActiveTuition, {
+  foreignKey: 'studentId',
+  as: 'studentTuitions',
+});
+ActiveTuition.belongsTo(User, {
+  foreignKey: 'studentId',
+  as: 'student',
+});
+
+User.hasMany(ActiveTuition, {
+  foreignKey: 'tutorId',
+  as: 'tutorTuitions',
+});
+ActiveTuition.belongsTo(User, {
+  foreignKey: 'tutorId',
+  as: 'tutor',
+});
+
+// Member 1 Module 1: Trial Class Booking
+User.hasMany(TrialSlot, { foreignKey: 'tutorId', as: 'trialSlots' });
+TrialSlot.belongsTo(User, { foreignKey: 'tutorId', as: 'tutor' });
+
+TrialSlot.hasMany(TrialBooking, {
+  foreignKey: 'slotId',
+  as: 'bookings',
+  onDelete: 'CASCADE',
+});
+TrialBooking.belongsTo(TrialSlot, { foreignKey: 'slotId', as: 'slot' });
+
+User.hasMany(TrialBooking, { foreignKey: 'studentId', as: 'studentTrialBookings' });
+TrialBooking.belongsTo(User, { foreignKey: 'studentId', as: 'student' });
+
+User.hasMany(TrialBooking, { foreignKey: 'tutorId', as: 'tutorTrialBookings' });
+TrialBooking.belongsTo(User, { foreignKey: 'tutorId', as: 'tutor' });
+
+// Member 3 Module 1: Private Messaging & Blocking
+Conversation.belongsTo(User, { foreignKey: 'userOneId', as: 'userOne' });
+Conversation.belongsTo(User, { foreignKey: 'userTwoId', as: 'userTwo' });
+Conversation.hasMany(Message, {
+  foreignKey: 'conversationId',
+  as: 'messages',
+  onDelete: 'CASCADE',
+});
+Message.belongsTo(Conversation, { foreignKey: 'conversationId', as: 'conversation' });
+Message.belongsTo(User, { foreignKey: 'senderId', as: 'sender' });
+
+User.hasMany(Block, { foreignKey: 'blockerId', as: 'blocksMade' });
+Block.belongsTo(User, { foreignKey: 'blockerId', as: 'blocker' });
+Block.belongsTo(User, { foreignKey: 'blockedId', as: 'blocked' });
+
+// Member 4 Module 1: Group Batch with Waitlist
+User.hasMany(GroupBatch, { foreignKey: 'tutorId', as: 'groupBatches' });
+GroupBatch.belongsTo(User, { foreignKey: 'tutorId', as: 'tutor' });
+
+GroupBatch.hasMany(BatchMember, { foreignKey: 'batchId', as: 'members', onDelete: 'CASCADE' });
+BatchMember.belongsTo(GroupBatch, { foreignKey: 'batchId', as: 'batch', onDelete: 'CASCADE' });
+BatchMember.belongsTo(User, { foreignKey: 'studentId', as: 'student' });
+
+GroupBatch.hasMany(BatchWaitlist, { foreignKey: 'batchId', as: 'waitlist', onDelete: 'CASCADE' });
+BatchWaitlist.belongsTo(GroupBatch, { foreignKey: 'batchId', as: 'batch', onDelete: 'CASCADE' });
+BatchWaitlist.belongsTo(User, { foreignKey: 'studentId', as: 'student' });
+
+module.exports = {
+  sequelize,
+  User,
+  TuitionPost,
+  TuitionApplication,
+  ActiveTuition,
+  TrialSlot,
+  TrialBooking,
+  Conversation,
+  Message,
+  Block,
+  GroupBatch,
+  BatchMember,
+  BatchWaitlist,
+};

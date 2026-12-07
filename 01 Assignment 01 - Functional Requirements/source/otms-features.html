@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OTMS - Project Features</title>
+<style>
+  @page { size: A4; margin: 22mm 22mm 20mm 22mm;
+    @bottom-center { content: counter(page); font-family: "Times New Roman", serif; font-size: 10pt; color: #555; } }
+  @page :first { @bottom-center { content: none; } }
+
+  body { font-family: "Times New Roman", Times, serif; font-size: 12pt; line-height: 1.5; color: #000; margin: 0; }
+  h1, h2, h3 { font-weight: bold; margin: 0; }
+
+  /* Cover */
+  .cover { text-align: center; page-break-after: always; padding-top: 6mm; }
+  .cover img { width: 46mm; margin-bottom: 10mm; }
+  .cover p { margin: 0 0 4.2mm; text-align: center; }
+  .cover .b { font-weight: bold; }
+  .cover .member { margin-bottom: 3.4mm; line-height: 1.35; }
+
+  /* Body */
+  h2 { font-size: 15pt; margin: 9mm 0 3mm; border-bottom: 1px solid #000; padding-bottom: 1.5mm; }
+  h2:first-child { margin-top: 0; }
+  h2, h3.member-head { break-after: avoid; page-break-after: avoid; }
+  h2.new-page { page-break-before: always; margin-top: 0; }
+  h3.member-head { font-size: 13.5pt; margin: 0 0 0.5mm; page-break-before: always; }
+  h2 + h3.member-head { page-break-before: auto; }
+  td.nw { white-space: nowrap; }
+  .member-sub { font-style: italic; margin: 0 0 2.5mm; color: #333; }
+  p { margin: 0 0 3mm; text-align: justify; }
+
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 11.5pt; page-break-inside: avoid; }
+  th, td { border: 1px solid #000; padding: 1.6mm 2.4mm; text-align: left; vertical-align: top; }
+  th { font-weight: bold; background: #f0f0f0; }
+  td.n { text-align: center; width: 9mm; }
+
+  .feature { page-break-inside: avoid; margin: 0 0 3.6mm; }
+  .feature h4 { font-size: 12pt; font-weight: bold; margin: 0 0 1mm; }
+  .feature h4 .when { font-weight: normal; font-style: italic; }
+  body { counter-reset: feat; }
+  .feature { counter-increment: feat; counter-reset: sub; }
+  .feature ul { margin: 0; padding-left: 5mm; list-style: none; }
+  .feature li { margin: 0 0 0.6mm; position: relative; padding-left: 10mm; }
+  .feature li:not(.api) { counter-increment: sub; }
+  .feature li:not(.api)::before { content: counter(feat) "." counter(sub); position: absolute; left: 0; }
+  .api { font-style: italic; }
+
+  .roles li { margin-bottom: 1mm; }
+  .keep { page-break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<!-- ============================ COVER ============================ -->
+<section class="cover">
+  <img src="brac-logo.png" alt="BRAC University">
+  <p class="b">Department of Computer Science and Engineering</p>
+  <p class="b">Fall 2026</p>
+  <p class="b">Project Features of Group 05 (Assignment 01)</p>
+  <p class="b">Section 09</p>
+  <p>Course Title: System Analysis and Design (CSE471)</p>
+  <p>Course Instructor: [Instructor Name]</p>
+  <p class="b" style="margin-top:7mm">Submitted by</p>
+  <p class="member">Name: MD. Amirul Islam Sadat<br>ID: 23201606</p>
+  <p class="member">Name: [Member 2 Name]<br>ID: [ID]</p>
+  <p class="member">Name: [Member 3 Name]<br>ID: [ID]</p>
+  <p class="member">Name: [Member 4 Name]<br>ID: [ID]</p>
+  <p class="b" style="margin-top:6mm; margin-bottom:0">Submitted to</p>
+  <p>[Instructor Name]</p>
+</section>
+
+<!-- ============================ TEAM ============================ -->
+<table>
+  <tr><th colspan="3">Project Name: <i>Online Tuition Management System (OTMS)</i></th></tr>
+  <tr><th>Name</th><th>ID</th><th>GitHub User Name</th></tr>
+  <tr><td>MD. Amirul Islam Sadat</td><td>23201606</td><td>amirulislamsadat-collab</td></tr>
+  <tr><td>[Member 2 Name]</td><td>[ID]</td><td>[GitHub]</td></tr>
+  <tr><td>[Member 3 Name]</td><td>[ID]</td><td>[GitHub]</td></tr>
+  <tr><td>[Member 4 Name]</td><td>[ID]</td><td>[GitHub]</td></tr>
+</table>
+
+<h2>Project Overview</h2>
+<p>Finding a home or online tutor is still mostly done through word of mouth, social media groups, and agents. Students and guardians have little information to judge a tutor before they commit, and once a tuition starts, fees, classes, and progress are tracked on paper or not at all. OTMS connects students with nearby tutors and manages the whole tuition from start to finish. Students can find tutors on a map, get tutor suggestions ranked by a match score, book a trial class, or post a tuition need that tutors apply to. Once a tuition is active, the system handles class scheduling, online classes, homework, monthly fees with email reminders, and a monthly progress report. To keep the platform safe without manual admin checking, every user verifies their account by uploading a document that is checked automatically for unsafe content and for the user's name. Until then they can browse but cannot take any action, and content that several users report is hidden automatically.</p>
+
+<p><b>User roles:</b></p>
+<ul class="roles">
+  <li><b>Student / Guardian</b> — verifies their account, finds and books tutors, posts tuition needs, messages tutors, pays fees, attends classes, submits homework, and follows progress.</li>
+  <li><b>Tutor</b> — verifies their credentials, offers trial classes and group batches, applies to tuition posts, schedules and conducts classes, and sets and grades homework.</li>
+</ul>
+
+<!-- ============================ FEATURES ============================ -->
+<h2 class="new-page">Project Features</h2>
+
+<h3 class="member-head">Member 1: Tutor Discovery &amp; Scheduling</h3>
+<p class="member-sub">[Member 1 Name]</p>
+
+<div class="feature">
+  <h4>1. Trial Class Booking <span class="when">(Module 1)</span></h4>
+  <ul>
+    <li>The system will allow tutors to publish, edit, and remove available trial class slots with a date, time, subject, and mode (online or at home).</li>
+    <li>The system will allow a student to book one trial slot per tutor, allow the tutor to accept or decline it, and remove a booked slot from the available list.</li>
+  </ul>
+</div>
+
+<div class="feature">
+  <h4>2. Nearby Tutor Map <span class="when">(Module 2)</span></h4>
+  <ul>
+    <li>The system will allow tutors and students to set their location by clicking on a map, and will convert that point into a readable area name.</li>
+    <li>The system will show nearby tutors as markers on a map and list the tutors within a radius chosen by the student, sorted by distance.</li>
+    <li class="api">External API: OpenStreetMap Nominatim Geocoding API (map shown with Leaflet).</li>
+  </ul>
+</div>
+
+<div class="feature">
+  <h4>3. Tutor Match Score <span class="when">(Module 3)</span></h4>
+  <ul>
+    <li>The system will calculate a match score between a tuition post and each tutor, based on subject match, distance, fee difference, and the tutor's verification status.</li>
+    <li>The system will suggest the top tutors for each post in order of match score and show the breakdown behind each score.</li>
+  </ul>
+</div>
+
+<div class="feature">
+  <h4>4. Class Scheduling with Conflict Detection <span class="when">(Module 3)</span></h4>
+  <ul>
+    <li>The system will allow tutors to schedule, reschedule, and cancel classes for an active tuition or a group batch, and show upcoming classes to the tutor and the students.</li>
+    <li>The system will block a new class that overlaps another class or trial slot of the same tutor, and show the clashing item. Scheduled online classes will open the live class room at class time.</li>
+  </ul>
+</div>
+
+<h3 class="member-head">Member 2: Tuition &amp; Payments</h3>
+<p class="member-sub">[Member 2 Name]</p>
+
+<div class="feature">
+  <h4>5. Tuition Post &amp; Applications <span class="when">(Module 1)</span></h4>
+  <ul>
+    <li>The system will allow students to create, edit, close, and delete tuition posts with the subject, class level, days per week, and offered monthly fee.</li>
+    <li>The system will allow tutors to apply to an open post once, and allow the student to accept one application, which will create an active tuition and close the post.</li>
+  </ul>
+</div>
+
+<div class="feature">
+  <h4>6. Online Fee Payment <span class="when">(Module 2)</span></h4>
+  <ul>
+    <li>The system will allow students to pay the monthly fee of an active tuition online, and will mark the month as paid only after the payment gateway confirms the transaction.</li>
+    <li>The system will keep a payment history with the transaction ID, amount, and date for both the student and the tutor.</li>
+    <li class="api">External API: SSLCommerz Payment Gateway (sandbox mode).</li>
+  </ul>
+</div>
+
+<div class="feature">
+  <h4>7. Monthly Dues &amp; Email Reminders <span class="when">(Module 3)</span></h4>
+  <ul>
+    <li>The system will create a fee due for every active tuition at the start of each month and mark unpaid dues as overdue after the due date.</li>
+    <li>The system will email the student when a new due is created and again when it becomes overdue, and email the tutor when a payment is received.</li>
+    <li>The system will show tutors a monthly earnings summary with paid, due, and overdue amounts for each tuition.</li>
+    <li class="api">External API: Brevo Transactional Email API.</li>
+  </ul>
+</div>
+
+<div class="feature">
+  <h4>8. Tuition Change &amp; End Requests <span class="when">(Module 3)</span></h4>
+  <ul>
+    <li>The system will allow either side of a tuition to request a change in monthly fee or days per week, or to end the tuition, with a reason.</li>
+    <li>The system will apply a change only after the other side approves it, keep a history of all requests, and use the new fee for future dues.</li>
+  </ul>
+</div>
+
+<h3 class="member-head">Member 3: Trust &amp; Communication</h3>
+<p class="member-sub">[Member 3 Name]</p>
+
+<div class="feature">
+  <h4>9. Private Messaging &amp; Blocking <span class="when">(Module 1)</span></h4>
+  <ul>
+    <li>The system will allow students and tutors to send each other text messages and view each conversation with its full history.</li>
+    <li>The system will show a user's phone number to the other side only after a tuition between them becomes active.</li>
+    <li>The system will allow a user to block another user, which stops all messages, applications, and bookings between them until the user is unblocked.</li>
+  </ul>
+</div>
+
+<div class="feature">
+  <h4>10. Account Verification &amp; Access Control <span class="when">(Module 2)</span></h4>
+  <ul>
+    <li>The system will allow users to upload images of their documents (tutors: certificate and student ID; students: student ID or guardian's NID), up to 1 MB each, and will automatically reject any image containing nudity, offensive, or violent content, with the reason shown.</li>
+    <li>The system will read the text in each accepted document and check that it contains the user's registered name. A matching document will mark the account Verified; otherwise the request will be marked Rejected with the reason, and the user can upload a clearer copy. No manual admin review is needed.</li>
+    <li>The system will let unverified users see their dashboard and browse the platform, but when they try any action, such as booking, posting, applying, messaging, or paying, it will ask them to apply for verification, or to wait if their verification is still pending.</li>
+    <li class="api">External APIs: Sightengine Image Moderation API (content check) and OCR.space OCR API (text reading).</li>
+  </ul>
+</div>
+
+<div class="feature">
+  <h4>11. Report &amp; Auto-Hide <span class="when">(Module 3)</span></h4>
+  <ul>
+    <li>The system will allow users to report a review, a tutor listing, or a message with a reason, once per user for the same item.</li>
+    <li>The system will hide an item automatically once it receives three reports from different users, and show its owner the hidden status and the report reasons.</li>
+  </ul>
+</div>
+
+<div class="feature">
+  <h4>12. Rating, Review &amp; Trust Score <span class="when">(Module 3)</span></h4>
+  <ul>
+    <li>The system will allow a student to rate a tutor from 1 to 5 and write a review after a completed trial class or after attending a class with the tutor, once per trial or tuition, and to edit or delete their own review.</li>
+    <li>The system will calculate a trust score out of 100 for each tutor from verification status, average rating, completed trial classes, class attendance rate, and reports received, and show the score with its breakdown on the tutor's listing.</li>
+  </ul>
+</div>
+
+<h3 class="member-head">Member 4: Classes &amp; Progress</h3>
+<p class="member-sub">[Member 4 Name]</p>
+
+<div class="feature">
+  <h4>13. Group Batch with Waitlist <span class="when">(Module 1)</span></h4>
+  <ul>
+    <li>The system will allow tutors to create group batches with a subject, schedule, fee per student, and maximum number of students, and allow students to join or leave a batch.</li>
+    <li>The system will put students on a waitlist when a batch is full and automatically move the first waiting student into the batch when a seat becomes free.</li>
+  </ul>
+</div>
+
+<div class="feature">
+  <h4>14. Online Live Class &amp; Attendance <span class="when">(Module 2)</span></h4>
+  <ul>
+    <li>The system will allow a tutor to start an online class for an active tuition or a group batch, creating a video class room that the student or the batch members can join from the app.</li>
+    <li>The system will record each student's attendance when they open the class room from the app, and show the attendance rate for each tuition and batch.</li>
+    <li class="api">External API: Daily.co Video API.</li>
+  </ul>
+</div>
+
+<div class="feature">
+  <h4>15. Homework Assignment &amp; Grading <span class="when">(Module 3)</span></h4>
+  <ul>
+    <li>The system will allow tutors to give homework to a tuition or a group batch with instructions and a due date, and allow students to submit an answer as text or a file.</li>
+    <li>The system will allow tutors to grade each submission with a mark and comment, and mark submissions made after the due date as late.</li>
+  </ul>
+</div>
+
+<div class="feature">
+  <h4>16. Monthly Progress Report <span class="when">(Module 3)</span></h4>
+  <ul>
+    <li>The system will generate a report for each tuition every month with online classes held and attended, homework submitted and average mark, and fee payment status.</li>
+    <li>The system will allow the tutor to add remarks to the report, and allow the student or guardian to view and print it.</li>
+  </ul>
+</div>
+
+<!-- ============================ APIS ============================ -->
+<h2 class="new-page">External APIs</h2>
+
+<table>
+  <tr><th class="n">#</th><th>API</th><th>Member</th><th>Used in</th><th>Purpose</th><th>Access</th></tr>
+  <tr><td class="n">1</td><td>OpenStreetMap Nominatim</td><td class="nw">Member 1</td><td class="nw">Feature 2</td><td>Turns a point picked on the map into an area name.</td><td>Free, no key; 1 request per second</td></tr>
+  <tr><td class="n">2</td><td>SSLCommerz Payment Gateway</td><td class="nw">Member 2</td><td class="nw">Feature 6</td><td>Opens the payment page and validates the transaction.</td><td>Free sandbox store with test cards</td></tr>
+  <tr><td class="n">3</td><td>Brevo Transactional Email API</td><td class="nw">Member 2</td><td class="nw">Feature 7</td><td>Sends fee due, overdue, and payment received emails.</td><td>Free, no card; 300 emails per day</td></tr>
+  <tr><td class="n">4</td><td>Sightengine Image Moderation</td><td class="nw">Member 3</td><td class="nw">Feature 10</td><td>Checks uploaded images for nudity, offensive, and violent content.</td><td>Free; 2,000 operations per month</td></tr>
+  <tr><td class="n">5</td><td>OCR.space OCR API</td><td class="nw">Member 3</td><td class="nw">Feature 10</td><td>Reads the text in a document to match the user's registered name.</td><td>Free key; 25,000 requests per month, files up to 1 MB</td></tr>
+  <tr><td class="n">6</td><td>Daily.co Video API</td><td class="nw">Member 4</td><td class="nw">Feature 14</td><td>Creates a video room for each online class.</td><td>Free, no card; 10,000 minutes per month</td></tr>
+  <tr><td class="n">7</td><td>Textbee SMS Gateway</td><td class="nw">Shared</td><td class="nw">Signup</td><td>Sends a one-time code by SMS to verify the phone number at signup.</td><td>Free tier, no card; sends from a team member's Android phone and SIM</td></tr>
+</table>
+
+<!-- ============================ SCHEDULE ============================ -->
+<div class="keep">
+<h2>Development Schedule</h2>
+<table>
+  <tr><th>Member</th><th>Module 1 (Lab 5)</th><th>Module 2 (Lab 6, API)</th><th>Module 3 (Lab 7)</th></tr>
+  <tr><td class="nw">Member 1</td><td>F1: Trial Class Booking</td><td>F2: Nearby Tutor Map</td><td>F3: Tutor Match Score<br>F4: Class Scheduling with Conflict Detection</td></tr>
+  <tr><td class="nw">Member 2</td><td>F5: Tuition Post &amp; Applications</td><td>F6: Online Fee Payment</td><td>F7: Monthly Dues &amp; Email Reminders <i>(API)</i><br>F8: Tuition Change &amp; End Requests</td></tr>
+  <tr><td class="nw">Member 3</td><td>F9: Private Messaging &amp; Blocking</td><td>F10: Account Verification &amp; Access Control</td><td>F11: Report &amp; Auto-Hide<br>F12: Rating, Review &amp; Trust Score</td></tr>
+  <tr><td class="nw">Member 4</td><td>F13: Group Batch with Waitlist</td><td>F14: Online Live Class &amp; Attendance</td><td>F15: Homework Assignment &amp; Grading<br>F16: Monthly Progress Report</td></tr>
+</table>
+<p>Each member demonstrates their first feature in Module 1 (Lab 5), their API feature in Module 2 (Lab 6), and their third and fourth features together in Module 3 (Lab 7). Login, signup with phone number verification by one-time code, role management, profile management, the basic tutor list, and admin activities are shared workflows built by the whole team and are not counted as features.</p>
+</div>
+
+<!-- ============================ TECH ============================ -->
+<div class="keep">
+<h2>Technology &amp; Architecture</h2>
+<p>The project follows the <b>MVC (Model–View–Controller)</b> pattern. Each feature has its own model (database queries), controller (request handling), routes, and views. All external API calls are kept in a separate <i>services</i> layer, so a controller never talks to an outside service directly.</p>
+<table>
+  <tr><th>Layer</th><th>Technology</th></tr>
+  <tr><td>Backend</td><td>Node.js with Express.js; REST API endpoints (JSON) for each feature, tested with Postman</td></tr>
+  <tr><td>Views</td><td>EJS templates with Bootstrap 5 (responsive, mobile-friendly)</td></tr>
+  <tr><td>Database</td><td>MySQL (XAMPP on localhost) with Sequelize ORM</td></tr>
+  <tr><td>Deployment</td><td>Developed on localhost; deployed to Vercel with a cloud MySQL database</td></tr>
+  <tr><td>Authentication</td><td>express-session with bcryptjs password hashing</td></tr>
+  <tr><td>File uploads</td><td>multer</td></tr>
+  <tr><td>Maps</td><td>Leaflet with OpenStreetMap tiles</td></tr>
+  <tr><td>Version control</td><td>GitHub, with individual commits from each member</td></tr>
+  <tr><td>Project tracking</td><td>Jira (Kanban board)</td></tr>
+</table>
+</div>
+
+</body>
+</html>
